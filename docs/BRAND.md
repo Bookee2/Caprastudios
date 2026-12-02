@@ -94,7 +94,7 @@ Sign-off: **Imagination. Made tangible.**
 - No client is named or described. The films on the site are studio pieces made from real listings and public filings, and the site says so.
 - Only footage from a master at 1080p or better goes on the site.
 - American spelling.
-- Prices: a film of a single lot is the one published price. Everything else is quoted.
+- Prices: every film is quoted and the site publishes no prices (Kris, December 2, 2026: "take all pricing off the site, it's all quoted"). The single lot's $950 is gone from the pages, the structured data and Ask Capra.
 
 ### Earlier direction, November 17 to 19, 2026
 
