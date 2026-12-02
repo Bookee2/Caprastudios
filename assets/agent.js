@@ -7,11 +7,11 @@
  const endpoint=config||(location.hostname==='127.0.0.1'||location.hostname==='localhost'?'/api/agent':'');
  let live=false,leads=false,loaded=false,pending=false,history=[],controller=null,generation=0;
  // Must match knowledgeVersion in server/knowledge.mjs. An assistant deployed with older knowledge is not used.
- const KNOWLEDGE='2026-11-30';
+ const KNOWLEDGE='2026-12-02';
  const answers={
  films:{question:'What is a land marketing film?',text:'A short film that makes the case for a property. It shows the land’s strengths one at a time on the real ground, carries your brand, and ends on your name and how to reach you. It comes with a 4:5 cut and a vertical cut for social feeds, and stills.',link:'land-films.html',label:'The films'},
  uses:{question:'Is it only for selling land?',text:'No. The same kind of film markets a listing to buyers, a fund or a portfolio to investors, and a planned project to investors, neighbors and the boards that have to approve it. A property can stay anonymous, and your disclosures go on screen word for word.',link:'index.html#uses',label:'What a film is for'},
- cost:{question:'What does it cost?',text:'A film of a single lot is $950. Films of tracts, timber, farms and recreational land are quoted by acreage and what the film has to show. Development sites and planned projects are quoted too. The first conversation is free.',link:'land-films.html#parcel',label:'Prices'},
+ cost:{question:'What does it cost?',text:'Every film is quoted. Films of tracts, timber, farms and recreational land are quoted by acreage and what the film has to show. Development sites, planned projects and single lots are quoted too. Send the parcel IDs or a listing link for a quote; the first conversation is free.',link:'land-films.html#parcel',label:'Prices'},
  start:{question:'What do you need from me?',text:'Parcel IDs, a listing link, a survey or a site plan is enough to start. We check the land against the public records and tell you what the film can show before you commit. A single tract takes about a week, and nobody has to visit the land.',link:'contact.html',label:'Send a tract'}
  };
  function message(speaker,text){const node=document.createElement('div');node.className='agent-message'+(speaker==='You'?' user':'');const who=document.createElement('span');who.className='speaker';who.textContent=speaker;node.append(who,document.createTextNode(text));log.append(node);node.scrollIntoView({block:'nearest',behavior:'instant'});}
