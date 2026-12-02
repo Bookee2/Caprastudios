@@ -18,7 +18,7 @@ Primary references checked:
 - Accessible “Ask Capra” dialog across public content pages. Prepared service topics remain available without an API connection; they are explicitly labeled as prepared answers. No fake typing or simulated AI response is presented as live.
 - Live chat client and server-side Anthropic Messages API adapter, with recent conversation context and retrieved public knowledge.
 - Small curated public corpus in `server/knowledge.mjs`. Deterministic keyword retrieval, not embeddings or a trained custom model. Sources are shown as related pages, not claimed as validated citations for every generated sentence. No second-brain, private business or client files imported.
-- Reviewable brief with name, email, business, goal, optional budget/timing, and explicit follow-up consent. Server-side JSONL capture or a visitor-controlled email draft. No automatic outbound messages or CRM integration.
+- Reviewable brief with name, email, business, goal, optional timing, and explicit follow-up consent. Server-side JSONL capture or a visitor-controlled email draft. No automatic outbound messages or CRM integration.
 - Plain-text model output, approved source-URL pattern, request limits, schema checks, origin allowlist, per-address/global request caps, provider timeout, and error fallbacks. No model action tools. Server does not log chat transcripts or persist them in its application.
 
 ## Configure locally

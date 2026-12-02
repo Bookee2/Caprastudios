@@ -5,7 +5,7 @@ import {model,validateMessages,answer} from './core.mjs';
 import {knowledgeVersion} from './knowledge.mjs';
 export {model,validateMessages,answer};
 export function validateLead(input){
- const result={};for(const [key,max] of Object.entries({name:100,email:254,company:160,goal:2000,budget:100,timeline:120})){if(typeof input[key]!=='string'||input[key].length>max)throw Error('Please check the brief fields.');result[key]=input[key].trim();}
+ const result={};for(const [key,max] of Object.entries({name:100,email:254,company:160,goal:2000,timeline:120})){if(typeof input[key]!=='string'||input[key].length>max)throw Error('Please check the brief fields.');result[key]=input[key].trim();}
  if(!result.name||!result.goal||!/^\S+@\S+\.\S+$/.test(result.email)||input.consent!==true)throw Error('Name, email, project details and permission to follow up are required.');return result;
 }
 async function body(req){let text='';for await(const chunk of req){text+=chunk.toString();if(Buffer.byteLength(text)>18000)throw Error('Request too large.');}return JSON.parse(text);}
