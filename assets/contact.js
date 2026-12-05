@@ -16,11 +16,11 @@
  function brief(){
   const parcel=f.parcel.value.trim();
   const goal=`[${f.kind.value}] ${f.goal.value.trim()}${parcel?`\nParcel or address: ${parcel}`:''}`;
-  return {name:f.name.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),goal,budget:f.budget.value,timeline:f.timeline.value.trim(),consent:f.consent.checked};
+  return {name:f.name.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),goal,timeline:f.timeline.value.trim(),consent:f.consent.checked};
  }
  function mailto(){
   const d=brief();
-  const body=`Name: ${d.name}\nEmail: ${d.email}\nBusiness: ${d.company}\n\nProject / goal:\n${d.goal}\n\nBudget: ${d.budget}\nTiming: ${d.timeline}\n\nI agree to be contacted about this project.`;
+  const body=`Name: ${d.name}\nEmail: ${d.email}\nBusiness: ${d.company}\n\nProject / goal:\n${d.goal}\n\nTiming: ${d.timeline}\n\nI agree to be contacted about this project.`;
   return 'mailto:info@caprastudios.co?subject='+encodeURIComponent('Land marketing film brief')+'&body='+encodeURIComponent(body);
  }
  draft.addEventListener('click',e=>{if(!form.reportValidity()){e.preventDefault();return;}draft.href=mailto();});
