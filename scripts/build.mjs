@@ -5,11 +5,11 @@ import { execFileSync } from 'node:child_process';
 import { checkSEO } from './seo.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-export const publicPages = ['index.html', 'land-films.html', 'how-its-made.html', 'about.html', 'facts.html', 'contact.html', 'trailgoat.html', 'motion-lab.html', 'privacy.html', '404.html'];
+export const publicPages = ['index.html', 'models.html', 'land-films.html', 'how-its-made.html', 'about.html', 'facts.html', 'contact.html', 'trailgoat.html', 'motion-lab.html', 'privacy.html', '404.html'];
 // Retired addresses. GitHub Pages has no server redirects, so each becomes a small page that forwards.
-// An empty target is the homepage. The AI, web app and work pages left the site on 23 November 2026,
-// when Capra became a land marketing studio.
-export const redirects = { 'motion.html': '', 'ai-consulting.html': '', 'web-apps.html': '', 'market-pulse.html': '', 'work.html': 'land-films.html', 'purple-squirrel.html': 'about.html' };
+// An empty target is the homepage. The AI, web app and work pages left the site on 23 November 2026;
+// since 27 December 2026 the site sells 3D models and films of real places.
+export const redirects = { 'motion.html': '', 'ai-consulting.html': '', 'web-apps.html': '', 'market-pulse.html': '', 'work.html': 'models.html', 'purple-squirrel.html': 'about.html' };
 export const defaultURL = 'https://bookee2.github.io/Caprastudios/';
 export function normalizeURL(value) {
   const url = new URL(value);

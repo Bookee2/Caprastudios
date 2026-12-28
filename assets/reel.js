@@ -8,7 +8,7 @@
   const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||root.classList.contains('motion-off');
   let wanted=!still(),chosen=false,onScreen=true;
   const run=()=>{
-    button.textContent=wanted?'Pause the reel':'Play the reel';
+    button.textContent=wanted?'Pause the flight':'Play the flight';
     if(wanted&&onScreen&&document.visibilityState==='visible')video.play().catch(()=>{});
     else video.pause();
   };

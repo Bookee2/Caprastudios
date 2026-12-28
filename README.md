@@ -27,7 +27,7 @@ The website frontend is ordinary HTML, CSS and JavaScript. The optional server-s
 
 Only `dist/` is uploaded. Source, docs, tests, and repository internals are not included in the public website artifact.
 
-The September 28 implementation and retirement decisions are recorded in [the refresh scope](docs/STUDIO-REFRESH.md). The new site is locally implemented, not deployed. Capra HR and the Atlanta flythrough are excluded from the public portfolio and build; source assets remain preserved. New Unreal production is deferred until the shared workspace is available.
+The September 28 implementation and retirement decisions are recorded in [the refresh scope](docs/STUDIO-REFRESH.md). The new site is locally implemented, not deployed. Capra HR and the Atlanta flythrough are excluded from the public portfolio and build; source assets remain preserved.
 
 See [the launch guide](docs/LAUNCH.md) for the custom domain, contact details, and search setup. See [the animation handoff](docs/ANIMATION.md) for current film delivery and the earlier Blender sequence and [the brand guide](docs/BRAND.md) for logos and colors.
 

@@ -7,22 +7,30 @@
  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(run);}},{passive:true});addEventListener('resize',run);addEventListener('capra:motion',run);
  const once=(els,cls,threshold=.2)=>{if(!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add(cls));return;}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(cls);io.unobserve(e.target);}}),{threshold,rootMargin:'0px 0px -6% 0px'});els.forEach(el=>io.observe(el));};
 
- // The page's main headline rises once, line by line. One entrance per page; the homepage has the pond instead.
- // Each word rises in its own mask, so a headline that wraps never slides one line through another's place;
- // words on the same visual line share a delay, so it still reads as lines.
- if(!document.body.classList.contains('home')){
+ // The page's main headline rises once, line by line. Each word rises in its own mask, so a headline that wraps never
+ // slides one line through another's place; words on the same visual line share a delay, so it still reads as lines.
+ {
   const heads=[...document.querySelectorAll('main h1')];
   const wrap=node=>{const line=document.createElement('rise-line'),inner=document.createElement('rise-in');inner.append(node);line.append(inner);return line;};
+  const words=(text,cls)=>text.split(/(\s+)/).filter(Boolean).map(t=>{if(/^\s+$/.test(t))return document.createTextNode(t);let node=document.createTextNode(t);if(cls){const span=document.createElement('span');span.className=cls;span.append(node);node=span;}return wrap(node);});
   heads.forEach(h=>{
-   const parts=[];
-   [...h.childNodes].forEach(n=>{if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(t=>{if(t)parts.push(/^\s+$/.test(t)?document.createTextNode(t):wrap(document.createTextNode(t)));});else parts.push(n.nodeName==='BR'?n:wrap(n));});
-   h.replaceChildren(...parts);
+   h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+   h.replaceChildren(...[...h.childNodes].flatMap(n=>n.nodeType===3?words(n.textContent):n.nodeName==='BR'?[n]:words(n.textContent,n.className)));
    let line=-1,last=-Infinity;
    h.querySelectorAll('rise-line').forEach(w=>{const r=w.getBoundingClientRect();if(r.top>last+r.height/2){line++;last=r.top;}w.firstChild.style.setProperty('--i',line);});
   });
   root.classList.add('rise-ready');once(heads,'risen');
+  // Once a word is up its mask goes, so the glow around it isn't cut off in a box.
+  heads.forEach(h=>h.addEventListener('transitionend',e=>{if(e.target.nodeName==='RISE-IN')e.target.parentNode.classList.add('done');}));
  }
  root.classList.remove('rise-pending');
+
+ // Frames marked data-show come up out of the dark once, as they arrive.
+ const shown=[...document.querySelectorAll('[data-show]')];
+ if(shown.length&&'IntersectionObserver' in window){root.classList.add('show-ready');once(shown,'is-in',.08);}
+
+ // One picture over another: a range input under the hand moves the line between them.
+ document.querySelectorAll('.season-slide').forEach(s=>{const r=s.querySelector('input[type=range]');if(!r)return;const set=()=>s.style.setProperty('--cut',r.value+'%');r.addEventListener('input',set);set();});
 
  // Process steps: a line draws through the steps as they are read, and each step lights as it is reached.
  document.querySelectorAll('.process-grid').forEach(list=>{

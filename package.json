@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Capra Studios \u2014 land marketing films",
+  "description": "Capra Studios \u2014 real places rebuilt in 3D, for the web and for film",
   "scripts": {
     "brand": "node scripts/generate-brand.mjs",
     "dev": "node scripts/serve.mjs",
