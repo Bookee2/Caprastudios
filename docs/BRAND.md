@@ -10,7 +10,30 @@ Keep clear space around the horn and lower ribbon tip. Use a minimum height of 3
 
 The original C identity is preserved in `docs/brand-archive/cut-c/` and Git history. It is outside the deployed website artifact.
 
-## Palette — cool earth, November 24, 2026
+## Look — dark by default, December 27, 2026
+
+Kris, for the new work: "I want it to be jetbrains mono for numbers and I like the font you have in the photos. I want it to be Capra dark mode and lots of glowing elements, super modern and sleek."
+
+The wall is Night spruce (`html.bl`), and what is lit glows: the last words of a headline, the main button, the numbers and the edge of a frame. The switch in the header turns the lights on, which shows the same page on a fog-grey wall with no glow. A `.room` stays dark in both lights and holds models and films. Check every page in both lights.
+
+| Colour | Hex | Token | Role |
+| --- | --- | --- | --- |
+| Night spruce | `#111618` | `--paper` in `html.bl` | The wall |
+| Room | `#0b0f10` | `--deep` | Darker sections, and the ground under a model or a film |
+| Mist | `#e6ece9` | `--ink` in `html.bl` | Text |
+| Eucalyptus | `#a7c4ad` | `--euca` | Buttons, links and labels |
+| Lit eucalyptus | `#c9f2d6` | `--lit` | Words and numbers that glow |
+| River | `#a8bcc7` | `--river` | A second accent, used rarely |
+| Fog, Cool charcoal, Spruce | `#eef0ec`, `#161b1b`, `#25564c` | `--paper`, `--ink`, `--euca` | The same roles with the lights on |
+| Alert | `#e8a598` / `#9b3d2f` | `--alert` | Error text only |
+
+- Rounded frames, hairlines and space. No flat bands of colour, no handwriting, no tape, nothing tilted, no neon colours.
+- The picture does the work: every section that can show a real frame of a model or a film shows one.
+- The logo stays ribbon blue (`#7aa2f7`).
+- Link-preview cards (`assets/share/`, 1200 × 627) are dark, with a frame of the work on the right.
+- The motion lab keeps its own artwork colours.
+
+## Earlier palette — cool earth, November 24 to December 27, 2026
 
 Kris, on the painted wall: "I like the added colors on the site but I think the handwriting font and the tape effect look kind of out of place for our target market. And also I think maybe we could switch to a more neutral earth tones color palette." He was shown a warm set and a cool set and chose "Cool earth". The audience is land brokers, fund managers and developers.
 
@@ -72,15 +95,33 @@ Kris chose this over a calmer, film-derived look ("too far serious") and over ke
 
 ## Typography
 
-- Red Hat Display: wordmark and headlines, 700–900.
-- Red Hat Text: body and navigation, 400–600.
-- Sedgwick Ave Display (hand-tagged notes) was retired on November 24, 2026. The site loads two families only.
-- Red Hat Mono and the all-caps numbered labels are retired.
-- Section names (`.kicker`: Red Hat Display 800 in the hand colour, above a section heading) are a deliberate design choice, kept on October 4, 2026 although Impeccable bans labels above headings outright. They name a section in the studio's voice rather than restating the heading. Keep them few: currently two on the homepage and one on the motion lab.
+- Helvetica (`--text`: Helvetica Neue, Helvetica, then Arimo or Arial) for everything that is read, headlines at 500.
+- JetBrains Mono (`--num`, class `.n`) for every number: counts, heights, coordinates, steps. The file is served from `assets/fonts/`.
+- Red Hat Display stays only in the wordmark, which is outlined. Red Hat Text, Sedgwick Ave Display and Red Hat Mono are retired.
+- Sentence case. No label above a heading.
 
-The oversized 900-weight typography is a deliberate departure from the tool-oriented TrailGoat scale, made for the user's studio statement-piece brief. The core type family, palette, two radii, neutral hover behavior, and mobile label floor come from `/kb-design` (formerly `/kb-tokyo`).
+## Voice — current direction, December 27, 2026
 
-## Voice — current direction, November 23, 2026
+Capra Studios recreates real estate and real scenery in 3D, for the web and for film. Kris: "it's not just land films or land marketing any longer. It's full on real estate or real scenery recreations."
+
+Headline: **Real places, rebuilt in 3D.**
+Sign-off: **Imagination. Made tangible.**
+
+- One build, two ways to show it: a model people open in a browser and look around, and a film that leads them through. Say it in that order, and give both the same weight.
+- The clients are developers and builders, commercial real estate teams, owners, brokers and funds, and resorts, campuses and parks.
+- A real place comes first. Every project starts from a place on the map and what has been measured there. Anything not built yet is labeled planned, concept or illustrative.
+- Every number has a source, and is counted from the data before it is quoted.
+- Every tree is grown from our own code, for every region. Kris: "It's not just Southern trees grown from code. We're going to make all the trees from code." Never call the library Southern, and count it before quoting a number.
+- Buildings carry no logos, signs or tenant names, and the pages say "Artist's rendering".
+- No client is named or described.
+- No prices and no budget question anywhere. Everything is quoted.
+- Never call the films flyovers, and never say what they are not. "What a drone can't show." stays.
+- Never give the method away. Say "real measurements", and stop there: not how they are taken, which data they come from, or which software is used. Kris: "let's make sure that the how it's made doesn't give away my trade secrets." The only exception is a credit that a license requires. Picture file names, alt text and structured data follow the same rule.
+- Say what a place looks like and what people can do with it before how it was made.
+- Only footage from a master at 1080p or better, with our own trees.
+- American spelling.
+
+### Earlier direction, November 23 to December 27, 2026
 
 Capra Studios is a land marketing studio. It sells one thing, marketing films for land, because that is what clients pay for. Kris: "really we are land marketing not just flyovers."
 

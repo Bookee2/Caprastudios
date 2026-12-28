@@ -5,7 +5,7 @@
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
  const hover=matchMedia('(hover:hover) and (pointer:fine)');
 
- // 01 Turntable: 60 Blender frames in one sprite sheet. Idles slowly, turns with scroll, drags with inertia.
+ // 01 Turntable: 60 frames in one sprite sheet. Idles slowly, turns with scroll, drags with inertia.
  const tt=document.getElementById('turntable');
  if(tt){
   const stage=tt.querySelector('.tt-stage'),canvas=tt.querySelector('canvas'),ctx=canvas.getContext('2d'),range=tt.querySelector('input');

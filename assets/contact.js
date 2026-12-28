@@ -8,20 +8,19 @@
  const endpoint=config||(location.hostname==='127.0.0.1'||location.hostname==='localhost'?'/api/agent':'');
  const f=form.elements;let leads=false;
 
- // A link such as contact.html?for=fund arrives with the right use already chosen.
- const uses={listing:'A listing',fund:'A fund or a portfolio',project:'A planned project'};
- const wanted=uses[new URLSearchParams(location.search).get('for')];
- if(wanted)f.kind.value=wanted;
+ // A link such as contact.html?for=building arrives with the right kind of place already chosen.
+ const uses={planned:0,building:1,downtown:2,land:3,scenery:4,project:0,listing:3,fund:3},wanted=uses[new URLSearchParams(location.search).get('for')];
+ if(wanted!==undefined)f.kind.selectedIndex=wanted;
 
  function brief(){
   const parcel=f.parcel.value.trim();
-  const goal=`[${f.kind.value}] ${f.goal.value.trim()}${parcel?`\nParcel or address: ${parcel}`:''}`;
+  const goal=`[${f.kind.value} · ${f.form.value}] ${f.goal.value.trim()}${parcel?`\nAddress, parcel or link: ${parcel}`:''}`;
   return {name:f.name.value.trim(),email:f.email.value.trim(),company:f.company.value.trim(),goal,timeline:f.timeline.value.trim(),consent:f.consent.checked};
  }
  function mailto(){
   const d=brief();
   const body=`Name: ${d.name}\nEmail: ${d.email}\nBusiness: ${d.company}\n\nProject / goal:\n${d.goal}\n\nTiming: ${d.timeline}\n\nI agree to be contacted about this project.`;
-  return 'mailto:info@caprastudios.co?subject='+encodeURIComponent('Land marketing film brief')+'&body='+encodeURIComponent(body);
+  return 'mailto:info@caprastudios.co?subject='+encodeURIComponent('A place to rebuild in 3D')+'&body='+encodeURIComponent(body);
  }
  draft.addEventListener('click',e=>{if(!form.reportValidity()){e.preventDefault();return;}draft.href=mailto();});
 

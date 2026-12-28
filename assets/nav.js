@@ -15,14 +15,10 @@
  reduced.addEventListener('change',()=>{applyMotion();announce();});
  applyMotion();root.classList.add('nav-enhanced');
 
- // The lamp: the same wall in daylight or under black light. It follows the system theme until the visitor
- // flips it; a choice that differs from the system is remembered per browser. The page head applies it before paint.
- const lamps=[...document.querySelectorAll('.lamp')],theme=document.querySelector('meta[name="theme-color"]'),systemDark=matchMedia('(prefers-color-scheme: dark)');
- const changed=()=>dispatchEvent(new CustomEvent('capra:light'));
- const saved=()=>{try{return localStorage.getItem('capra-light');}catch{return null;}};
- function light(){const on=root.classList.contains('bl');lamps.forEach(b=>{b.hidden=false;b.setAttribute('aria-pressed',String(on));const label=b.querySelector('span');if(label)label.textContent=on?'Lights on':'Lights off';});theme?.setAttribute('content',on?'#111618':'#eef0ec');}
- lamps.forEach(b=>b.addEventListener('click',()=>{const on=root.classList.toggle('bl');try{if(on===systemDark.matches)localStorage.removeItem('capra-light');else localStorage.setItem('capra-light',on?'bl':'day');}catch{}light();changed();}));
- systemDark.addEventListener('change',()=>{if(saved())return;root.classList.toggle('bl',systemDark.matches);light();changed();});
+ // The lamp: the site is dark, and the switch turns the lights on. The choice is remembered per browser; the page head applies it before paint.
+ const lamps=[...document.querySelectorAll('.lamp')],theme=document.querySelector('meta[name="theme-color"]');
+ function light(){const on=root.classList.contains('bl');lamps.forEach(b=>{b.hidden=false;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label','Dark mode');const label=b.querySelector('span');if(label)label.textContent=on?'Lights on':'Lights off';b.title=on?'Turn the lights on':'Turn the lights off';});theme?.setAttribute('content',on?'#111618':'#eef0ec');}
+ lamps.forEach(b=>b.addEventListener('click',()=>{const on=root.classList.toggle('bl');try{if(on)localStorage.removeItem('capra-light');else localStorage.setItem('capra-light','day');}catch{}light();dispatchEvent(new CustomEvent('capra:light'));}));
  light();
 
  // A single line slides to the hovered or focused link and rests on the current one.
