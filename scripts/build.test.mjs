@@ -72,6 +72,14 @@ for (const url of [defaultURL, 'https://caprastudios.co/']) {
       await assert.rejects(access(path.join(output, 'assets/work/caprahr.jpg')));
       await assert.rejects(access(path.join(output, 'assets/motion/atlanta-wide.mp4')));
       assert.doesNotMatch(html, /AI-native|AI adoption|AI training|caprahr|atlanta-film/i);
+      // A live city or Labs opens in a new tab, and says so: nobody loses the site by trying a demo.
+      for (const page of publicPages) {
+        const source = await readFile(path.join(output, page), 'utf8');
+        for (const [link] of source.matchAll(/<a\b[^>]*href="https:\/\/(?:labs\.caprastudios\.co|(?:[a-z-]+\.)?capra-city\.pages\.dev)[^>]*>[\s\S]*?<\/a>/g)) {
+          assert.match(link, /target="_blank" rel="noopener noreferrer"/, `${page}: ${link.slice(0, 120)}`);
+          assert.match(link, /opens in a new tab/, `${page}: ${link.slice(0, 120)}`);
+        }
+      }
       const film = await readFile(path.join(output, 'assets/motion/trailgoat-brand-film.mp4'));
       assert.ok(film.length > 1000);
       const notFound = await readFile(path.join(output, '404.html'), 'utf8');
