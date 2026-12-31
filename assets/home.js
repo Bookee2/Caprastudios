@@ -11,7 +11,7 @@
  // the film: six places, the same length each
  const film=$('[data-sky]');
  if(film){
-  const legs=$$('[data-leg]'),toggle=$('[data-sky-toggle]'),link=$('[data-now-link]'),now=$('[data-now]'),links=['https://capra-city.pages.dev/','https://boston.capra-city.pages.dev/','https://vancouver.capra-city.pages.dev/','https://atlanta.capra-city.pages.dev/midtown/',null,null];
+  const legs=$$('[data-leg]'),toggle=$('[data-sky-toggle]'),link=$('[data-now-link]'),now=$('[data-now]'),links=['https://capra-city.pages.dev/','https://boston.capra-city.pages.dev/','https://vancouver.capra-city.pages.dev/','https://atlanta.capra-city.pages.dev/midtown/',null,'https://linville.capra-city.pages.dev/'];
   let wanted=!calm(),chosen=false,seen=true,at=-1,frame=0;
   const name=i=>$('b',legs[i]).textContent;
   const paint=()=>{const d=film.duration||30,each=d/legs.length,t=film.currentTime%d,i=Math.min(legs.length-1,Math.floor(t/each));legs.forEach((b,k)=>b.style.setProperty('--p',k<i?1:k>i?0:((t-i*each)/each).toFixed(4)));
