@@ -6,7 +6,7 @@
 
  // the header stands in the film until the film has gone by
  const header=$('.site-header'),sky=$('.sky');
- if(header&&sky){let f=0;const over=()=>{f=0;header.classList.toggle('over',scrollY<50);header.classList.toggle('film',scrollY<sky.offsetHeight-header.offsetHeight/2);};addEventListener('scroll',()=>{f||=requestAnimationFrame(over);},{passive:true});addEventListener('resize',over);over();}
+ if(header&&sky){let f=0;const over=()=>{f=0;header.classList.toggle('over',scrollY<50);header.classList.toggle('in-sky',scrollY<sky.offsetHeight-header.offsetHeight/2);};addEventListener('scroll',()=>{f||=requestAnimationFrame(over);},{passive:true});addEventListener('resize',over);over();}
 
  // the film: six places, the same length each
  const film=$('[data-sky]');

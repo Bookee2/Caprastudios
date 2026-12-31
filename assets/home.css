@@ -1,6 +1,6 @@
 /* The homepage (30 December 2026): one film edge to edge, then the places, full screen. */
 .home .site-header{position:fixed; left:0; right:0}
-.home .site-header.film{--ink:#e6ece9; --muted:#cdd8d4; --euca:#a7c4ad; --lit:#c9f2d6; --paper:#0b0f10; --line:#a7c4ad33; color:var(--ink)}
+.home .site-header.in-sky{--ink:#e6ece9; --muted:#cdd8d4; --euca:#a7c4ad; --lit:#c9f2d6; --paper:#0b0f10; --line:#a7c4ad33; color:var(--ink)}
 .home .site-header.over{background:transparent; backdrop-filter:none; border-bottom-color:transparent}
 .home .site-header.over::before{content:''; position:absolute; inset:0 0 -40px; z-index:-1; background:linear-gradient(#0b0f10b8,#0b0f1000); pointer-events:none}
 
@@ -47,12 +47,12 @@ html:not(.motion-off) .index-pics img{transition:opacity .7s var(--ease),scale 1
 .index-list :is(a,p){position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,19em) 8.6em; gap:4px clamp(18px,3vw,48px); align-items:center; margin:0; padding:clamp(6px,.8vw,13px) 0; border-top:1px solid #a7c4ad24; color:#b9c5c1}
 .index-list li:last-child :is(a,p){border-bottom:1px solid #a7c4ad24}
 .index-list b{font-weight:500; font-size:clamp(40px,min(6.3vw,11.2vh),108px); line-height:1; letter-spacing:-.058em; color:#e6ece9; opacity:.34; white-space:nowrap}
-.index-list span:not(.sr-only){font-size:16px; line-height:1.4; opacity:0}
+.index-list :is(a,p)>span:not(.sr-only){font-size:16px; line-height:1.4; opacity:0}
 .index-list i{justify-self:end; font-style:normal; font-size:15px; line-height:1; padding:13px 18px; border-radius:999px; color:#c9f2d6; box-shadow:inset 0 0 0 1px #a7c4ad4d; white-space:nowrap; opacity:.6}
 .index-list p i{color:#b9c5c1; box-shadow:inset 0 0 0 1px #a7c4ad26}
-html:not(.motion-off) .index-list :is(b,span,i){transition:opacity var(--dur),translate var(--dur) var(--ease),text-shadow var(--dur),background-color var(--dur-quick),color var(--dur-quick)}
+html:not(.motion-off) .index-list :is(a,p)>:is(b,span,i){transition:opacity var(--dur),translate var(--dur) var(--ease),text-shadow var(--dur),background-color var(--dur-quick),color var(--dur-quick)}
 .index-list .is-on b{opacity:1; translate:.06em 0; text-shadow:0 0 60px #7fe0a566}
-.index-list .is-on span,.index-list .is-on i{opacity:1}
+.index-list .is-on>span:not(.sr-only),.index-list .is-on>i{opacity:1}
 .index-list a.is-on i,.index-list a:hover i{background:#a7c4ad; color:#101615; box-shadow:0 0 34px #a7c4ad99}
 
 /* four things to do with a model */
@@ -103,7 +103,8 @@ html:not(.motion-off) .index-list :is(b,span,i){transition:opacity var(--dur),tr
 .brief-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
 .brief-list li{padding:18px 0; border-bottom:1px solid var(--line); color:var(--muted)}
 .brief-list b{display:block; font-weight:500; font-size:clamp(19px,1.5vw,23px); letter-spacing:-.02em; color:var(--ink)}
-.steps{counter-reset:s} .steps li{position:relative; padding-left:46px; counter-increment:s} .steps li::before{content:counter(s); position:absolute; left:0; top:21px; font:500 15px var(--num); color:var(--euca)}
+.steps{counter-reset:s} .steps li{position:relative; padding-left:46px; counter-increment:s} .steps li::before{content:counter(s); position:absolute; left:0; top:21px; font:500 15px var(--num); font-feature-settings:'zero'; color:var(--euca)}
+.index-list .n,.move>p .n{color:#c9f2d6; text-shadow:0 0 16px #7fe0a573}
 .home .contact{padding-top:clamp(40px,5vw,80px)}
 .credits-line{margin:clamp(40px,5vw,72px) 0 0; max-width:80em; font-size:13px}
 
@@ -111,9 +112,9 @@ html:not(.motion-off) .index-list :is(b,span,i){transition:opacity var(--dur),tr
 @media(max-width:1000px){
   .sky-row{flex-direction:column; align-items:start}
   .index-list :is(a,p){grid-template-columns:minmax(0,1fr) auto}
-  .index-list span:not(.sr-only){grid-column:1/-1; grid-row:2; max-height:0; overflow:hidden}
-  html:not(.motion-off) .index-list span:not(.sr-only){transition:max-height var(--dur) var(--ease),opacity var(--dur)}
-  .index-list .is-on span:not(.sr-only){max-height:3.2em}
+  .index-list :is(a,p)>span:not(.sr-only){grid-column:1/-1; grid-row:2; max-height:0; overflow:hidden}
+  html:not(.motion-off) .index-list :is(a,p)>span:not(.sr-only){transition:max-height var(--dur) var(--ease),opacity var(--dur)}
+  .index-list .is-on>span:not(.sr-only){max-height:3.2em}
   .bento{grid-template-columns:minmax(0,1fr); grid-template-rows:none} .bento-big{grid-row:auto} .bento figure{aspect-ratio:4/3; min-height:0}
   .reel-row{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; width:100%; padding-inline:max(20px,calc((100% - 1320px)/2)); scroll-padding-inline:20px; scrollbar-width:none} .reel-row a{flex:0 0 min(76vw,340px); scroll-snap-align:start}
   .brief{grid-template-columns:minmax(0,1fr)}
